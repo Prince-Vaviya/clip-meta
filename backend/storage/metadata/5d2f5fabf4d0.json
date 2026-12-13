@@ -1,0 +1,36 @@
+{
+  "video_id": "5d2f5fabf4d0",
+  "original_filename": "Screen Recording 2026-12-11 at 1.12.23\u202fAM.mov",
+  "ext": ".mov",
+  "upload_path": "/Users/princevaviya/Documents/metadata_ingester/backend/storage/uploads/5d2f5fabf4d0.mov",
+  "duration_seconds": 10.47,
+  "width": 2940,
+  "height": 1618,
+  "codec": "h264",
+  "size_bytes": 3224850,
+  "output_path": "/Users/princevaviya/Documents/metadata_ingester/backend/storage/outputs/5d2f5fabf4d0_ingested.mov",
+  "ingested_segments": [
+    {
+      "label": "form entry",
+      "start_sec": 0.0,
+      "end_sec": 2.0,
+      "duration_sec": 2.0,
+      "input_unit": "seconds"
+    },
+    {
+      "label": "browser-alert",
+      "start_sec": 2.0,
+      "end_sec": 7.0,
+      "duration_sec": 5.0,
+      "input_unit": "seconds"
+    },
+    {
+      "label": "form entry",
+      "start_sec": 7.0,
+      "end_sec": 10.0,
+      "duration_sec": 3.0,
+      "input_unit": "seconds"
+    }
+  ],
+  "total_metadata_duration": 10.0
+}
