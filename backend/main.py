@@ -114,7 +114,7 @@ async def upload_video(file: UploadFile = File(...)) -> dict:
         "video_id": video_id,
         "original_filename": file.filename,
         "ext": ext,
-        "upload_path": str(upload_path),
+        "upload_file": upload_path.name,
         "duration_seconds": duration_seconds,
         "width": video_stream.get("width"),
         "height": video_stream.get("height"),
@@ -137,7 +137,8 @@ async def upload_video(file: UploadFile = File(...)) -> dict:
 @app.get("/api/videos/{video_id}")
 def get_uploaded_video(video_id: str) -> FileResponse:
     record = load_record(video_id)
-    path = Path(record["upload_path"])
+    upload_name = Path(record.get("upload_file") or record["upload_path"]).name
+    path = UPLOADS_DIR / upload_name
     if not path.exists():
         raise HTTPException(status_code=404, detail="Video file missing.")
     return FileResponse(path, filename=record["original_filename"])
@@ -146,7 +147,8 @@ def get_uploaded_video(video_id: str) -> FileResponse:
 @app.post("/api/ingest")
 def ingest_metadata(payload: IngestRequest) -> dict:
     record = load_record(payload.video_id)
-    src_path = Path(record["upload_path"])
+    upload_name = Path(record.get("upload_file") or record["upload_path"]).name
+    src_path = UPLOADS_DIR / upload_name
     if not src_path.exists():
         raise HTTPException(status_code=404, detail="Source video missing.")
 
@@ -260,7 +262,7 @@ def ingest_metadata(payload: IngestRequest) -> dict:
     embedded_tags = out_probe.get("format", {}).get("tags", {})
     embedded_chapters = out_probe.get("chapters", [])
 
-    record["output_path"] = str(out_path)
+    record["output_file"] = out_path.name
     record["ingested_segments"] = normalized_segments
     record["total_metadata_duration"] = total_metadata_duration
     save_record(payload.video_id, record)
@@ -279,9 +281,10 @@ def ingest_metadata(payload: IngestRequest) -> dict:
 @app.get("/api/outputs/{video_id}")
 def download_output_video(video_id: str) -> FileResponse:
     record = load_record(video_id)
-    out_path_str = record.get("output_path")
-    if not out_path_str or not Path(out_path_str).exists():
+    out_ref = record.get("output_file") or record.get("output_path")
+    out_path = (OUTPUTS_DIR / Path(out_ref).name) if out_ref else None
+    if not out_path or not out_path.exists():
         raise HTTPException(status_code=404, detail="Ingested output not found.")
     out_name = f"ingested_{record['original_filename']}"
-    return FileResponse(out_path_str, filename=out_name)
+    return FileResponse(out_path, filename=out_name)
 

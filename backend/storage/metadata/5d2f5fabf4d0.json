@@ -2,13 +2,13 @@
   "video_id": "5d2f5fabf4d0",
   "original_filename": "Screen Recording 2026-12-11 at 1.12.23\u202fAM.mov",
   "ext": ".mov",
-  "upload_path": "/Users/princevaviya/Documents/metadata_ingester/backend/storage/uploads/5d2f5fabf4d0.mov",
+  "upload_path": "/storage/uploads/5d2f5fabf4d0.mov",
   "duration_seconds": 10.47,
   "width": 2940,
   "height": 1618,
   "codec": "h264",
   "size_bytes": 3224850,
-  "output_path": "/Users/princevaviya/Documents/metadata_ingester/backend/storage/outputs/5d2f5fabf4d0_ingested.mov",
+  "output_path": "/storage/outputs/5d2f5fabf4d0_ingested.mov",
   "ingested_segments": [
     {
       "label": "form entry",
